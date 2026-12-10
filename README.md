@@ -63,6 +63,26 @@ ai-lead-codex/
 
 复制完成后重启 Antigravity（或新开对话），即可启用 `ai-lead` 与 `codex-worker`。
 
+### 在 Claude Code 中安装
+
+将 `skills/ai-lead` 与 `skills/codex-worker` **一起**复制到 Claude Code 的技能目录：
+
+- **全局安装**（所有项目生效）：复制到 `~/.claude/skills/`（Windows 为 `%USERPROFILE%\.claude\skills\`）
+- **项目级安装**（仅当前仓库生效）：复制到 `<project>/.claude/skills/`
+
+复制完成后重启 Claude Code（或新开会话），即可按描述自动触发，或直接输入 `/ai-lead`、`/codex-worker` 手动调用。
+
+### 在 Codex 中安装
+
+将 `skills/ai-lead` 与 `skills/codex-worker` **一起**复制到 Codex 的技能目录：
+
+- **全局安装**（所有项目生效）：复制到 `~/.agents/skills/`（通用标准路径）或 `~/.codex/skills/`（受 `CODEX_HOME` 环境变量控制）
+- **项目级安装**（仅当前仓库生效）：复制到 `<project>/.agents/skills/` 或 `<project>/.codex/skills/`
+
+复制完成后重启 Codex（或新开会话），即可按描述自动加载，或在对话中通过 `$ai-lead`、`$codex-worker` 手动触发。
+
+> **可选规则**：如需约束 Codex 减少过度防御性编码与臆测式评审，可将 [`rules/codex-avoid-speculative-defenses.md`](rules/codex-avoid-speculative-defenses.md) 的正文内容合并到全局 `~/.codex/AGENTS.md` 或项目根目录的 `AGENTS.md` 中。
+
 ### 其他支持 `SKILL.md` 的 Agent 客户端
 
 将 `skills/ai-lead` 与 `skills/codex-worker` 复制到对应客户端的 skills 发现目录即可。
